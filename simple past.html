@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Past Zombie Escape</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#222;
+    color:white;
+    text-align:center;
+    margin:0;
+}
+
+h1{
+    background:#111;
+    margin:0;
+    padding:15px;
+}
+
+#game{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+#scene{
+    font-size:80px;
+    margin:20px;
+}
+
+#question{
+    font-size:28px;
+    margin:20px;
+    min-height:70px;
+}
+
+.option{
+    display:block;
+    margin:10px auto;
+    padding:15px;
+    width:300px;
+    font-size:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+.option:hover{
+    transform:scale(1.05);
+}
+
+#stats{
+    font-size:24px;
+    margin:15px;
+}
+
+#message{
+    font-size:30px;
+    margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧟 SIMPLE PAST ZOMBIE ESCAPE 🏃</h1>
+
+<div id="game">
+
+<div id="stats">
+❤️ Lives: <span id="lives">3</span>
+&nbsp;&nbsp;
+⭐ Score: <span id="score">0</span>
+</div>
+
+<div id="scene">
+🏃 ➖➖➖ 🧟
+</div>
+
+<div id="question"></div>
+
+<div id="answers"></div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{q:"Yesterday I ____ to school.",a:"went",o:["goed","went","go"]},
+{q:"She ____ a cake last night.",a:"made",o:["make","made","maked"]},
+{q:"They ____ soccer yesterday.",a:"played",o:["play","played","plaied"]},
+{q:"We ____ TV after dinner.",a:"watched",o:["watch","watched","watcht"]},
+{q:"He ____ a book last week.",a:"read",o:["read","readed","reads"]},
+{q:"I ____ my homework.",a:"did",o:["did","do","done"]},
+{q:"She ____ her friend.",a:"called",o:["called","call","callled"]},
+{q:"They ____ to Lima.",a:"traveled",o:["travel","traveled","traveld"]},
+{q:"He ____ breakfast at 7.",a:"ate",o:["eat","ate","eated"]},
+{q:"We ____ a movie.",a:"saw",o:["seen","saw","see"]},
+
+{q:"I ____ happy yesterday.",a:"was",o:["was","were","is"]},
+{q:"They ____ tired.",a:"were",o:["was","are","were"]},
+{q:"She ____ the door.",a:"opened",o:["open","opened","openned"]},
+{q:"He ____ his bike.",a:"rode",o:["rided","rode","ride"]},
+{q:"We ____ music.",a:"listened",o:["listen","listened","listent"]},
+{q:"I ____ my room.",a:"cleaned",o:["cleaned","clean","cleant"]},
+{q:"She ____ coffee.",a:"drank",o:["drink","drank","drinked"]},
+{q:"They ____ a game.",a:"won",o:["winned","won","win"]},
+{q:"He ____ the answer.",a:"knew",o:["knowed","knew","know"]},
+{q:"We ____ at home.",a:"stayed",o:["stay","stayed","staid"]}
+
+];
+
+let current=0;
+let score=0;
+let lives=3;
+
+function loadQuestion(){
+
+if(current>=questions.length){
+winGame();
+return;
+}
+
+const q=questions[current];
+
+document.getElementById("question").innerHTML=
+`Question ${current+1}/20<br>${q.q}`;
+
+let html="";
+
+q.o.sort(()=>Math.random()-0.5);
+
+q.o.forEach(option=>{
+html+=`<button class="option"
+onclick="checkAnswer('${option}')">${option}</button>`;
+});
+
+document.getElementById("answers").innerHTML=html;
+}
+
+function checkAnswer(answer){
+
+const correct=questions[current].a;
+
+if(answer===correct){
+
+score+=10;
+
+document.getElementById("message").innerHTML=
+"✅ Correct! You escaped!";
+
+}else{
+
+lives--;
+
+document.getElementById("message").innerHTML=
+"🧟 Wrong! The zombie gets closer!";
+
+updateZombie();
+
+if(lives<=0){
+gameOver();
+return;
+}
+}
+
+document.getElementById("score").innerHTML=score;
+document.getElementById("lives").innerHTML=lives;
+
+current++;
+
+setTimeout(()=>{
+document.getElementById("message").innerHTML="";
+loadQuestion();
+},1200);
+}
+
+function updateZombie(){
+
+const scenes=[
+"🏃 ➖➖➖ 🧟",
+"🏃 ➖➖ 🧟",
+"🏃 ➖ 🧟",
+"🏃🧟"
+];
+
+document.getElementById("scene").innerHTML=
+scenes[3-lives];
+}
+
+function gameOver(){
+
+document.getElementById("question").innerHTML=
+"💀 GAME OVER";
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("message").innerHTML=
+`Final Score: ${score}`;
+}
+
+function winGame(){
+
+document.getElementById("scene").innerHTML="🏆";
+
+document.getElementById("question").innerHTML=
+"CONGRATULATIONS!";
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("message").innerHTML=
+`You completed all 20 questions!<br>Score: ${score}`;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
